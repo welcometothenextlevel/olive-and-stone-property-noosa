@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.oliveandstonepropertynoosa.com.au/sitemap.xml

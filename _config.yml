@@ -1,0 +1,6 @@
+# GitHub Pages: publish the site files only
+exclude:
+  - README.md
+  - GO-LIVE.md
+  - CREDITS.md
+  - _build
