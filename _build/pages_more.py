@@ -67,6 +67,7 @@ def properties(root):
       <p><a class="link" href="{root}buy.html#buyer-briefs">Current buyer briefs</a></p>
       <p style="margin-top:1.6em">{sh}</p>
       <p><a class="link" href="{root}sell.html#off-market">How SecretHomes works</a></p>
+      <p><a class="link" href="{root}guides/off-market-property-sales-noosa-peregian-beach.html">How off-market sales work in Noosa</a></p>
     </div>
   </div>
 </section>
@@ -668,6 +669,20 @@ SUBURB = {
 }
 
 
+def suburb_guides(root, slug):
+    links = [
+        ('guides/peregian-beach-vs-sunrise-beach-vs-tewantin.html', 'Choosing the right Noosa suburb'),
+        ('guides/buyers-agent-noosa.html', 'Do you need a buyers agent in Noosa?'),
+        ('guides/preparing-noosa-home-for-sale.html', 'Preparing a Noosa home for sale'),
+    ]
+    if slug in ('peregian-beach', 'sunrise-beach', 'noosa-heads'):
+        links.insert(0, ('guides/off-market-property-sales-noosa-peregian-beach.html', 'How off-market sales work in Noosa'))
+    items = ''.join('<li><a href="%s%s">%s</a></li>' % (root, href, label) for href, label in links)
+    return ('<div class="note reveal" style="margin-top:2.2em"><span class="label">Local guides</span>'
+            '<p>Practical reading if you are weighing a sale, a purchase, or a move within the Noosa region.</p>'
+            '<ul class="ticks">%s</ul></div>' % items)
+
+
 def suburb(slug):
     d = SUBURB[slug]
     name = d['name']
@@ -697,6 +712,7 @@ def suburb(slug):
             notes += ('<div class="note reveal" style="margin-top:2.2em"><span class="label">Current buyer brief</span><p>We are currently working with buyers whose preferred locations include %s. '
                       'If you are considering selling and have a property you think may suit our buyers, please get in touch with Mandy on <a href="%s">%s</a>.</p>'
                       '<p><a class="link" href="%sbuy.html#buyer-briefs">Read the buyer brief</a></p></div>' % (name, TEL, PHONE, root))
+        notes += suburb_guides(root, slug)
         others = ''.join('<li><a href="%s.html">%s</a></li>' % (s, n) for s, n in SUBURBS if s != slug)
         return '''{head}
 

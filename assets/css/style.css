@@ -486,6 +486,32 @@ body.menu-open { overflow: hidden; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq .faq-a { padding: 0 0 24px; max-width: 44em; }
 
+/* Guides hub and articles */
+.guide-list { display: grid; gap: 0; }
+.guide-card { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(20px, 3vw, 48px); row-gap: 24px; padding-block: clamp(36px, 5vw, 64px); border-top: 1px solid var(--line); align-items: center; }
+.guide-card:last-child { border-bottom: 1px solid var(--line); }
+.guide-card .gc-media { grid-column: 1 / span 5; overflow: hidden; }
+.guide-card .gc-body { grid-column: 7 / span 6; }
+.guide-card:nth-child(even) .gc-media { grid-column: 8 / span 5; order: 2; }
+.guide-card:nth-child(even) .gc-body { grid-column: 1 / span 6; order: 1; }
+.guide-card h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.guide-card a.guide-link { text-decoration: none; color: inherit; display: block; }
+.guide-card img { transition: transform 0.9s cubic-bezier(0.2, 0.6, 0.2, 1); }
+.guide-card a.guide-link:hover img { transform: scale(1.03); }
+.article { max-width: 760px; }
+.article-meta { font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; margin: 0 0 1.6em; }
+.article h2 { font-size: clamp(1.7rem, 2.8vw, 2.3rem); margin-top: 1.7em; }
+.article h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); margin: 1.4em 0 0.5em; }
+.article > :first-child { margin-top: 0; }
+.article ul, .article ol { margin: 0 0 1.3em; display: grid; gap: 8px; padding: 0; }
+.article ul { list-style: none; }
+.article ul li { position: relative; padding-left: 26px; }
+.article ul li::before { content: ""; position: absolute; left: 2px; top: 0.78em; width: 12px; height: 1px; background: var(--gold); }
+.article ol { padding-left: 1.3em; }
+.article-related { margin-top: 2.4em; padding-top: 1.6em; border-top: 1px solid var(--line); }
+.article-related ul { list-style: none; display: grid; gap: 8px; }
+.article-related a { display: inline-flex; align-items: center; min-height: 44px; }
+
 /* Suburb pages */
 .suburb-nav { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 26px; }
 .suburb-nav a { font-family: var(--serif); font-size: clamp(1.4rem, 2.4vw, 1.9rem); text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; border-bottom: 1px solid rgba(253, 249, 241, 0.3); }
@@ -533,14 +559,14 @@ body.menu-open { overflow: hidden; }
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1180px) {
+@media (max-width: 1280px) {
   .nav, .site-header .btn-call { display: none; }
   .menu-toggle { display: inline-flex; }
   :root { --header-h: 72px; }
   .brand-emblem { width: 50px; height: 50px; }
   .brand-word { width: 210px; }
 }
-@media (min-width: 1181px) { .mobile-menu { display: none; } }
+@media (min-width: 1281px) { .mobile-menu { display: none; } }
 
 @media (max-width: 1024px) {
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; }
@@ -557,10 +583,10 @@ body.menu-open { overflow: hidden; }
 }
 
 @media (max-width: 860px) {
-  .split, .feature, .guide, .partner, .listing-card, .page-head-grid, .panels, .quotes-home { grid-template-columns: minmax(0, 1fr); }
-  .split > *, .feature > *, .guide > *, .partner > *, .listing-card > *, .page-head-grid > *, .panels > *, .quotes-home > * { grid-column: 1 / -1 !important; }
-  .guide:nth-of-type(even) .guide-aside, .partner:nth-of-type(even) .partner-media { order: 0; }
-  .guide:nth-of-type(even) .guide-main, .partner:nth-of-type(even) .partner-body { order: 1; }
+  .split, .feature, .guide, .partner, .listing-card, .page-head-grid, .panels, .quotes-home, .guide-card { grid-template-columns: minmax(0, 1fr); }
+  .split > *, .feature > *, .guide > *, .partner > *, .listing-card > *, .page-head-grid > *, .panels > *, .quotes-home > *, .guide-card > * { grid-column: 1 / -1 !important; }
+  .guide:nth-of-type(even) .guide-aside, .partner:nth-of-type(even) .partner-media, .guide-card:nth-child(even) .gc-media { order: 0; }
+  .guide:nth-of-type(even) .guide-main, .partner:nth-of-type(even) .partner-body, .guide-card:nth-child(even) .gc-body { order: 1; }
   .panel:nth-child(2) { margin-top: 0; }
   .sticky-col { position: static; }
   .partner-media { max-width: 340px; }

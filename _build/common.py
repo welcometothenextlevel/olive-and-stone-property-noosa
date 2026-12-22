@@ -2,7 +2,7 @@
 """Shared helpers for the Olive & Stone Property Noosa static site.
 
 The published site is plain HTML, CSS and JS. This script only saves retyping
-the header, footer and image markup on 18 pages. Run:  python3 _build/build.py
+the header, footer and image markup on every page. Run:  python3 _build/build.py
 """
 import json, os, html
 
@@ -25,7 +25,9 @@ TAGLINE = 'Property is personal. So is the way we sell it.'
 SUBURBS = [('noosa-heads', 'Noosa Heads'), ('noosaville', 'Noosaville'), ('tewantin', 'Tewantin'),
            ('sunrise-beach', 'Sunrise Beach'), ('peregian-beach', 'Peregian Beach')]
 NAV = [('sell.html', 'Sell'), ('buy.html', 'Buy'), ('properties.html', 'Properties'),
-       ('about.html', 'About'), ('reviews.html', 'Reviews'), ('contact.html', 'Contact')]
+       ('guides.html', 'Guides'), ('about.html', 'About'), ('reviews.html', 'Reviews'),
+       ('contact.html', 'Contact')]
+LASTMOD = '2026-12-22'
 
 MAN = json.load(open(os.path.join(ROOT, '_build', 'images.json')))
 e = html.escape
@@ -76,8 +78,14 @@ BRANCH = ('<div class="branch" aria-hidden="true"><svg viewBox="0 0 120 36" fill
           '</svg></div>')
 
 
+def nav_current(href, active):
+    if href == active:
+        return True
+    return href == 'guides.html' and (active == 'guides.html' or (active or '').startswith('guides/'))
+
+
 def header(root, active):
-    items = ''.join('<li><a href="%s%s"%s>%s</a></li>' % (root, h, ' aria-current="page"' if h == active else '', t) for h, t in NAV)
+    items = ''.join('<li><a href="%s%s"%s>%s</a></li>' % (root, h, ' aria-current="page"' if nav_current(h, active) else '', t) for h, t in NAV)
     emblem = ('<img class="brand-emblem" src="%sassets/img/logo-emblem-96.webp" srcset="%sassets/img/logo-emblem-96.webp 96w, %sassets/img/logo-emblem-192.webp 192w" '
               'sizes="60px" width="96" height="96" alt="">' % (root, root, root))
     word = ('<img class="brand-word" src="%sassets/img/logo-wordmark-360.webp" srcset="%sassets/img/logo-wordmark-360.webp 360w, %sassets/img/logo-wordmark-720.webp 720w" '
@@ -137,6 +145,7 @@ def footer(root):
           <li><a href="{root}sell.html">Selling with us</a></li>
           <li><a href="{root}buy.html">Buyers agent service</a></li>
           <li><a href="{root}properties.html">Properties</a></li>
+          <li><a href="{root}guides.html">Guides</a></li>
           <li><a href="{root}properties/9-kestrel-crescent-peregian-beach.html">9 Kestrel Crescent</a></li>
           <li><a href="{root}about.html">Meet Mandy</a></li>
           <li><a href="{root}reviews.html">Reviews</a></li>
@@ -200,7 +209,7 @@ def crumbs_html(root, crumbs):
 PAGES = []
 
 
-def page(path, title, desc, body, active='', crumbs=None, schema=None, head_extra='', sitemap=True, priority='0.7', head_first=''):
+def page(path, title, desc, body, active='', crumbs=None, schema=None, head_extra='', sitemap=True, priority='0.7', head_first='', og_type='website', lastmod=None):
     assert len(title) <= 60, 'title too long (%d): %s' % (len(title), title)
     assert len(desc) <= 155, 'description too long (%d): %s' % (len(desc), path)
     depth = path.count('/')
@@ -211,6 +220,11 @@ def page(path, title, desc, body, active='', crumbs=None, schema=None, head_extr
         graph.append(crumbs_schema(crumbs))
     graph += (schema or [])
     ld = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, indent=None)
+    article_meta = ''
+    if og_type == 'article':
+        article_meta = ('<meta property="article:published_time" content="%s">\n'
+                        '<meta property="article:modified_time" content="%s">\n'
+                        '<meta property="article:author" content="Mandy Arikan">\n') % (LASTMOD, LASTMOD)
     head = '''<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -219,13 +233,13 @@ def page(path, title, desc, body, active='', crumbs=None, schema=None, head_extr
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {noindex}<link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{name}">
 <meta property="og:locale" content="en_AU">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{site}assets/img/og-image.jpg">
+{article_meta}<meta property="og:image" content="{site}assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Olive &amp; Stone Property Noosa, boutique real estate in Noosa">
@@ -246,14 +260,14 @@ def page(path, title, desc, body, active='', crumbs=None, schema=None, head_extr
 </head>
 <body>
 '''.format(title=e(title), desc=e(desc), url=url, name=e(NAME), site=SITE, root=root, head_extra=head_extra, ld=ld, head_first=head_first,
-           noindex=NOINDEX if (PREVIEW or path == '404.html') else '')
+           noindex=NOINDEX if (PREVIEW or path == '404.html') else '', og_type=og_type, article_meta=article_meta)
     out = head + header(root, active) + '\n<main id="main">\n' + body(root) + '\n</main>\n' + footer(root) + '\n</body>\n</html>\n'
     full = os.path.join(ROOT, path)
-    os.makedirs(os.path.dirname(full), exist_ok=True)
+    os.makedirs(os.path.dirname(full) or ROOT, exist_ok=True)
     with open(full, 'w', encoding='utf-8') as f:
         f.write(out)
     if sitemap:
-        PAGES.append((url, priority))
+        PAGES.append((url, priority, lastmod or LASTMOD))
     print('built', path, '| title', len(title), '| desc', len(desc))
 
 

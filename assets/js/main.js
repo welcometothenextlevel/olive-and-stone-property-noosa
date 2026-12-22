@@ -31,7 +31,7 @@
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
     });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) { setMenu(false); } });
-    window.addEventListener('resize', function () { if (window.innerWidth > 1180) { setMenu(false); } });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1280) { setMenu(false); } });
   }
 
   /* Subtle scroll reveals */
