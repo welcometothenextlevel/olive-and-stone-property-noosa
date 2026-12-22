@@ -2,7 +2,7 @@
 
 Static website: plain HTML, CSS and vanilla JavaScript. No framework, and nothing to build or install to host it. GitHub Pages serves the files exactly as they are.
 
-- Pages: the `.html` files in the root, `properties/` and `suburbs/`.
+- Pages: the `.html` files in the root, `properties/`, `suburbs/` and `guides/`.
 - Styles and script: `assets/css/style.css`, `assets/js/main.js`.
 - Images, fonts and PDFs: `assets/img/`, `assets/fonts/`, `assets/docs/`.
 - `GO-LIVE.md`: what to change when the site moves from preview to the real domain.

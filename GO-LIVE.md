@@ -10,7 +10,7 @@ Every page carries this line in its `<head>`, marked with a `PREVIEW` comment:
 <meta name="robots" content="noindex">
 ```
 
-Delete it from all 17 HTML files (the 404 page can keep it). Fastest way: open `_build/common.py`, set `PREVIEW = False`, and run `python3 _build/build.py`. Or search and delete the line by hand in each file.
+Delete it from all 22 HTML files (the 404 page can keep it). That includes the new guides hub (`guides.html`) and the four articles in `guides/`. Fastest way: open `_build/common.py`, set `PREVIEW = False`, and run `python3 _build/build.py`. Or search and delete the line by hand in each file.
 
 ## 2. Set the Formspree form ID
 
@@ -42,7 +42,7 @@ The canonical tags, Open Graph URLs, sitemap and structured data already point t
 
 1. Add `https://www.oliveandstonepropertynoosa.com.au/` as a property in Search Console and verify it.
 2. Under Sitemaps, submit `https://www.oliveandstonepropertynoosa.com.au/sitemap.xml`.
-3. Use URL Inspection on the home page and request indexing.
+3. Use URL Inspection on the home page, `guides.html` and each article in `guides/`, and request indexing.
 
 ## 5. Add the site link to the Google Business Profile
 

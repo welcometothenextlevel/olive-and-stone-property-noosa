@@ -269,6 +269,7 @@ def sell(root):
       <h2>Presentation advice is <em>part of the service</em></h2>
       <p class="body-l">Mandy is a qualified interior designer who has styled numerous homes for sale and Airbnb properties, so presentation advice is part of the service.</p>
       <p><a class="link" href="#selling-journey">See the preparation checklist</a></p>
+      <p><a class="link" href="{root}guides/preparing-noosa-home-for-sale.html">Interior design and styling tips</a></p>
     </div>
   </div>
 </section>
@@ -325,6 +326,7 @@ def sell(root):
         <li>Noosa Heads</li><li>Sunrise Beach</li><li>Peregian Beach</li>
       </ul>
       <p class="muted" style="color:#d8d0ba">Olive &amp; Stone Property Noosa is the SecretHomes Territory Growth Partner for these three suburbs.</p>
+      <p><a class="link" href="{root}guides/off-market-property-sales-noosa-peregian-beach.html">How off-market sales work in Noosa</a></p>
       <div class="btn-row">
         <a class="btn" href="{root}contact.html">Talk to Mandy about SecretHomes</a>
         <a class="btn btn-ghost" href="https://app.secrethomes.co/" target="_blank" rel="noopener">Visit SecretHomes</a>
@@ -444,6 +446,7 @@ def buy(root):
       <p class="lede">Whether you’re relocating to Noosa, looking for a lifestyle change, purchasing an investment or searching for your next home, <em>buying property can be a significant decision.</em></p>
       <p style="margin-top:1.6em">At Olive &amp; Stone Property Noosa, we offer a personal, considered approach to buying. We take the time to understand what matters to you, identify opportunities that align with your needs and guide you through the process with experienced advice, local knowledge and skilled negotiation.</p>
       <p>From the initial search through to negotiations and settlement, our focus is on making your property purchase a more informed, considered and rewarding experience.</p>
+      <p><a class="link" href="{root}guides/buyers-agent-noosa.html">Do you need a buyers agent in Noosa?</a></p>
       <div class="btn-row"><a class="btn" href="{root}contact.html?interest=buying#enquiry">Talk to Mandy about buying</a></div>
     </div>
     <figure class="figure c-8-12 ratio-45 framed-r reveal">{img_track}</figure>
@@ -479,7 +482,8 @@ def buy(root):
   <div class="wrap">
     <div class="split" style="margin-bottom:clamp(24px,4vw,48px)">
       <div class="c-1-6 reveal"><span class="label">Your buying journey</span><h2>Three guides for <em>buyers</em></h2></div>
-      <div class="c-8-12 reveal"><p>Every property journey is different, and buying a home is about more than finding the right property. From understanding your finances and preparing for the search to navigating offers, contracts and settlement, we’re here to help you feel informed, prepared and confident at every step.</p></div>
+      <div class="c-8-12 reveal"><p>Every property journey is different, and buying a home is about more than finding the right property. From understanding your finances and preparing for the search to navigating offers, contracts and settlement, we’re here to help you feel informed, prepared and confident at every step.</p>
+      <p><a class="link" href="{root}guides/peregian-beach-vs-sunrise-beach-vs-tewantin.html">Choosing the right Noosa suburb</a></p></div>
     </div>
     {guides}
   </div>

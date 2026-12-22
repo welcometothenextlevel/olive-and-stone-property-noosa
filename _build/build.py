@@ -6,6 +6,7 @@ from common import *  # noqa
 import common
 import pages_main as A
 import pages_more as B
+import pages_guides as G
 
 page('index.html', 'Olive & Stone Property Noosa | Boutique Real Estate Agent',
      'Boutique real estate agent in Noosa. Mandy Arikan offers personal property sales and buyers agency across Noosa Heads, Noosaville, Tewantin and beyond.',
@@ -43,6 +44,16 @@ page('contact.html', 'Property Appraisal Noosa | Contact Olive & Stone',
      'Request a property appraisal in Noosa or talk through your next move. Call Mandy Arikan on 0411 572 605 or send a message. No pressure.',
      B.contact, active='contact.html', crumbs=[('index.html', 'Home'), ('contact.html', 'Contact')],
      head_extra=preload('', 'cream-stone-soft-shadows', sizes='(min-width: 1360px) 1240px, 94vw'), priority='0.9')
+page('guides.html', 'Property Guides for Noosa | Olive & Stone Property',
+     'Practical Noosa property guides from Mandy Arikan covering off-market sales, buyers agency, preparing a home for sale and choosing the right suburb.',
+     G.hub, active='guides.html', crumbs=[('index.html', 'Home'), ('guides.html', 'Guides')],
+     schema=G.hub_schema(),
+     head_extra=preload('', 'noosa-main-beach-aerial', sizes='(min-width: 1360px) 1240px, 94vw'), priority='0.8')
+for meta in G.ARTICLES:
+    page(meta['path'], meta['title'], meta['desc'], G.BODIES[meta['slug']], active=meta['path'],
+         crumbs=[('index.html', 'Home'), ('guides.html', 'Guides'), (meta['path'], meta['crumb'])],
+         schema=G.article_schemas(meta), og_type='article',
+         head_extra=preload('../', meta['image'], sizes='(min-width: 1360px) 1240px, 94vw'), priority='0.7')
 page('aml-ctf.html', 'AML/CTF Requirements | Olive & Stone Property Noosa',
      'How Anti-Money Laundering and Counter-Terrorism Financing (AML/CTF) requirements apply when you buy or sell property with Olive & Stone Property Noosa.',
      B.aml, crumbs=[('index.html', 'Home'), ('aml-ctf.html', 'AML/CTF Requirements')], schema=B.aml_schema(), priority='0.3')
@@ -73,8 +84,8 @@ page('404.html', 'Page Not Found | Olive & Stone Property Noosa',
 
 with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-    for url, pr in common.PAGES:
-        f.write('  <url><loc>%s</loc><lastmod>2026-12-20</lastmod><priority>%s</priority></url>\n' % (url, pr))
+    for url, pr, lastmod in common.PAGES:
+        f.write('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n' % (url, lastmod, pr))
     f.write('</urlset>\n')
 with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
     f.write('User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n' % SITE)
